@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Card</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #d996f6, #9bb7ff);
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Floating bubbles background */
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: rise 20s infinite ease-in;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      padding: 30px;
+      width: 350px;
+      max-width: 90%;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card h2 {
+      color: #d63384;
+      margin-top: 0;
+    }
+
+    .heart-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #ff4d6d;
+      color: #fff;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .heart-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .heart-btn::before {
+      content: "♥ ";
+    }
+
+    /* Confetti & balloons */
+    .confetti, .balloon {
+      position: absolute;
+      top: -10px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      opacity: 0.9;
+      animation: fall linear forwards;
+    }
+    .balloon {
+      width: 25px;
+      height: 35px;
+      border-radius: 50% 50% 50% 50%;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h2>Dear Mazin Alsadig Zyada,</h2>
+    <p>🎉 Wishing you the most amazing birthday filled with joy, laughter, and wonderful surprises!</p>
+    <p>May this new year of your life bring you countless blessings, beautiful moments, and all the happiness your heart can hold.</p>
+    <p style="color:#d63384; font-weight:bold;">You deserve all the best things in life!</p>
+    <div class="heart-btn" onclick="launchConfetti()">Click Here</div>
+  </div>
+
+  <audio id="music" autoplay>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthdaySong.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Generate bubbles
+    function createBubbles() {
+      const body = document.body;
+      for (let i = 0; i < 15; i++) {
+        let bubble = document.createElement("div");
+        bubble.classList.add("bubble");
+        let size = Math.random() * 40 + 20;
+        bubble.style.width = size + "px";
+        bubble.style.height = size + "px";
+        bubble.style.left = Math.random() * 100 + "vw";
+        bubble.style.animationDuration = (10 + Math.random() * 15) + "s";
+        body.appendChild(bubble);
+      }
+    }
+    createBubbles();
+
+    // Confetti + balloons
+    function launchConfetti() {
+      for (let i = 0; i < 50; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        document.body.appendChild(confetti);
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = "hsl(" + Math.random() * 360 + ",100%,50%)";
+        confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+        confetti.style.transform = "rotate(" + Math.random()*360 + "deg)";
+        setTimeout(() => confetti.remove(), 4000);
+      }
+      for (let i = 0; i < 5; i++) {
+        let balloon = document.createElement("div");
+        balloon.classList.add("balloon");
+        document.body.appendChild(balloon);
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.backgroundColor = "hsl(" + Math.random() * 360 + ",70%,60%)";
+        balloon.style.animationDuration = (4 + Math.random() * 3) + "s";
+        setTimeout(() => balloon.remove(), 6000);
+      }
+    }
+
+    // Auto launch confetti when card loads
+    window.onload = () => {
+      setTimeout(launchConfetti, 500);
+    };
+  </script>
+</body>
+</html>
